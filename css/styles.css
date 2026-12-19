@@ -149,3 +149,14 @@ button.b{background:none;color:var(--tx);font:600 15px system-ui,-apple-system,"
 .arch .lb{font:11px ui-monospace,Menlo,monospace}.arch .lb.atk{fill:#ff7a8c}.arch .lb.tel{fill:#a9bad2}.arch .lb.resp{fill:#d9a566}
 .arch figcaption{margin-top:12px;font:12.5px ui-monospace,Menlo,monospace;color:var(--mu)}
 @media(max-width:900px){.arch .d{display:none}.arch .m{display:block;max-width:420px;margin:0 auto}.arch{padding:14px}}
+
+/* ===== Desktop hero: same vertical flow as mobile (photo + globe side by side under the role line) ===== */
+@media(min-width:821px){
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:32px;row-gap:0;width:100%;align-items:start}
+.hero>div{display:contents}
+.tag,h1,.role,.hero p.i,.btns,.soc{grid-column:1/-1}
+.tag{order:1;justify-self:start}h1{order:2}.role{order:3}.hero p.i{order:5}.btns{order:6}.soc{order:7}
+.ph{order:4;grid-column:1;grid-row:4;width:240px;max-width:240px;justify-self:start;margin:6px 0 26px}
+#globe{position:static;order:4;grid-column:2;grid-row:4;width:100%;max-width:340px;height:auto;aspect-ratio:1;align-self:center;justify-self:start;margin:0}
+#hero{padding:108px 0 30px}
+}
